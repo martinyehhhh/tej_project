@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tej-announcement-service"
+version = "0.1.0"
+description = "Announcement ingestion and classification service for TSE data"
+authors = [{name = "TEJ Team"}]
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.109",
+    "uvicorn[standard]>=0.24",
+    "sqlalchemy[asyncio]>=2.0",
+    "asyncmy>=0.2",
+    "pydantic>=2.5",
+    "pydantic-settings>=2.0",
+    "httpx>=0.25",
+    "jinja2>=3.1",
+    "apscheduler>=3.10",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["app"]
+addopts = "-q"
